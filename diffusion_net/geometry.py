@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: © 2020-2021 Nicholas Sharp and coauthors
+#
+# SPDX-License-Identifier: MIT
+
 import scipy
 import scipy.sparse.linalg as sla
 # ^^^ we NEED to import scipy before torch, or it crashes :(

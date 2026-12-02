@@ -1,0 +1,139 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "turbdiff"
+version = "0.1.0"
+description = "Physics-constrained conditional diffusion for 3D turbulence flow generation"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Leo", email = "1398585302@qq.com" }]
+keywords = [
+    "diffusion-models",
+    "turbulence",
+    "CFD",
+    "OpenFOAM",
+    "generative-models",
+    "physics-informed",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "torch>=2.0",
+    "pytorch-lightning>=2.0",
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "wandb>=0.15",
+    "numpy>=1.23",
+    "scipy>=1.9",
+    "h5py>=3.7",
+    "tqdm>=4.64",
+    "einops>=0.6",
+    "cachetools>=5.2",
+    "more-itertools>=9.0",
+    "lightning-utilities>=0.8",
+    "lark>=1.1",
+    "rich>=13.0",
+    "trimesh>=3.20",
+    "pytimeparse>=1.1.8",
+    "matplotlib>=3.6",
+    "Pillow>=9.0",
+    "loky>=3.4",
+    "torchmetrics>=0.11",
+    "deadpool-executor>=2024.5.1",
+    "POT>=0.9",
+    "potpourri3d>=1.4",
+    "robust-laplacian>=1.0",
+    "scikit-learn>=1.2",
+]
+
+[project.optional-dependencies]
+data = [
+    "fluidfoam>=0.3.1",
+    "numgrid>=2.2",
+    "ofblockmeshdicthelper>=0.2",
+    "shapely>=2.0",
+    "joblib>=1.2",
+]
+slurm = [
+    "submitit>=1.4",
+    "hydra-submitit-launcher>=1.2",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    "black>=24.0",
+    "isort>=5.12",
+    "pre-commit>=3.5",
+    "mypy>=1.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/Leo-h16/PCCTurbDiff"
+Repository = "https://github.com/Leo-h16/PCCTurbDiff"
+Issues = "https://github.com/Leo-h16/PCCTurbDiff/issues"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["turbdiff*", "diffusion_net*"]
+
+[tool.setuptools.package-data]
+turbdiff = [
+    "openfoam.lark",
+    "turbdiff.mplstyle",
+    "models/numgrids.pickle",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+src = ["turbdiff", "diffusion_net", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["turbdiff", "diffusion_net"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true

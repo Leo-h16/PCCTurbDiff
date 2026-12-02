@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: © 2024 Marten Lienen <m.lienen@tum.de> & Technical University of Munich
+#
+# SPDX-License-Identifier: MIT
+
 import subprocess
 from dataclasses import dataclass, field, replace
 from pathlib import Path

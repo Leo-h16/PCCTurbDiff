@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: © 2020-2021 Nicholas Sharp and coauthors
+#
+# SPDX-License-Identifier: MIT
+
 import sys
 import os
 import random
