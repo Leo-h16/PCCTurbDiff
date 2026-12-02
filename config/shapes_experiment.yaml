@@ -16,7 +16,6 @@ hydra:
   sweeper:
     params:
       model: diffusion,tfnet,dilresnet
-      seed: ~
 
 model:
   batch_size: ${model.shapes_batch_size}

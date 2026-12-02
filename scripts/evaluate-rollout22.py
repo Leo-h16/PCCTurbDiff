@@ -28,6 +28,7 @@ def main():
     parser.add_argument("-d", "--device", default="cuda")
     parser.add_argument("-n", "--samples", type=int, default=16, help="Number of samples per case")
     parser.add_argument("-b", "--batch-size", type=int, default=4, help="Batch size")
+    parser.add_argument("-s", "--seed", type=int, required=True, help="Random seed")
     parser.add_argument("path", help="W&B run path")
     parser.add_argument("samples_path", help="Path for sample .h5 files")
     parser.add_argument("data_dir", help="Data directory")
@@ -59,7 +60,7 @@ def main():
     task = task.to(device)
 
 
-    manual_seed(None)  
+    manual_seed(args.seed)
     torch.set_float32_matmul_precision("high") 
 
     datamodule.setup("test")

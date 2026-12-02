@@ -28,7 +28,9 @@ def wasserstein2_normal(a_mean, a_cov, b_mean, b_cov):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--discard-first", default=0.025, type=float)
-    parser.add_argument("--seed", default=None, type=int)
+    parser.add_argument(
+        "--seed", default=None, type=int, help="Random seed (random if omitted)"
+    )
     parser.add_argument("-k", default=32, type=int)
     parser.add_argument("--epsilon", default=1e-3, type=float)
     parser.add_argument("--max-iter", default=100, type=int)

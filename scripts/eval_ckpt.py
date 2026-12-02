@@ -62,7 +62,9 @@ def main():
     parser = argparse.ArgumentParser(description="Evaluate a checkpoint with overrides")
     parser.add_argument("--expensive", action="store_true", default=False)
     parser.add_argument("-d", "--device", default="cuda")
-    parser.add_argument("-s", "--seed", required=True, type=int)
+    parser.add_argument(
+        "-s", "--seed", type=int, required=True, help="Random seed for this evaluation"
+    )
     parser.add_argument(
         "--results-dir",
         type=Path,

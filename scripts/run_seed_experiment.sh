@@ -5,7 +5,6 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-
 EXPERIMENT_NAME=""
 CHECKPOINT_ROOT=""
 TRAIN_GPUS="3,5,6,7"
@@ -18,14 +17,14 @@ EXPENSIVE=0
 TRAIN_OVERRIDES=()
 
 usage() {
-    echo "Usage: $0 --name NAME --checkpoint-root DIR [options] [-- TRAIN_OVERRIDE ...]"
+    echo "Usage: $0 --name NAME --checkpoint-root DIR --seeds S1,S2,... [options] [-- TRAIN_OVERRIDE ...]"
     echo
     echo "Options:"
     echo "  --name NAME             Experiment/W&B name (required)"
     echo "  --checkpoint-root DIR   Root directory for this experiment's checkpoints"
     echo "  --train-gpus IDS        CUDA devices for training (default: 3,5,6,7)"
     echo "  --eval-gpu ID           CUDA device for evaluation (default: 3)"
-    echo "  --seeds S1,S2,...       Comma-separated seeds"
+    echo "  --seeds S1,S2,...       Comma-separated seeds (required)"
     echo "  --samples-root DIR      Evaluation sample directory"
     echo "  --results-dir DIR       Evaluation metrics directory"
     echo "  --mode all|train|eval   Run both stages or only one (default: all)"
@@ -90,8 +89,8 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-if [[ -z "$EXPERIMENT_NAME" || -z "$CHECKPOINT_ROOT" ]]; then
-    echo "--name and --checkpoint-root are required." >&2
+if [[ -z "$EXPERIMENT_NAME" || -z "$CHECKPOINT_ROOT" || -z "$SEEDS" ]]; then
+    echo "--name, --checkpoint-root and --seeds are required." >&2
     usage >&2
     exit 2
 fi
